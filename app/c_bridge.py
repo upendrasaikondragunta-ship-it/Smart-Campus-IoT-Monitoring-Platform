@@ -1,18 +1,16 @@
 import json
 import subprocess
+import sys
 from pathlib import Path
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-# Use the Windows executable locally, but the Linux executable on Render.
-WINDOWS_EXECUTABLE = PROJECT_ROOT / "c_sensor" / "sensor_processor.exe"
-LINUX_EXECUTABLE = PROJECT_ROOT / "c_sensor" / "sensor_processor"
-
-if WINDOWS_EXECUTABLE.exists():
-    C_EXECUTABLE = WINDOWS_EXECUTABLE
+# Windows uses .exe; Render/Linux uses the compiled Linux executable.
+if sys.platform.startswith("win"):
+    C_EXECUTABLE = PROJECT_ROOT / "c_sensor" / "sensor_processor.exe"
 else:
-    C_EXECUTABLE = LINUX_EXECUTABLE
+    C_EXECUTABLE = PROJECT_ROOT / "c_sensor" / "sensor_processor"
 
 
 def process_sensor_reading(
@@ -46,11 +44,6 @@ def process_sensor_reading(
         )
 
         return json.loads(result.stdout)
-
-    except FileNotFoundError as exc:
-        raise RuntimeError(
-            f"C sensor processor executable not found: {C_EXECUTABLE}"
-        ) from exc
 
     except subprocess.CalledProcessError as exc:
         raise RuntimeError(
