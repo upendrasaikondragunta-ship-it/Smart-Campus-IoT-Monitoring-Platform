@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Campus IoT Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div>
+        <p class="eyebrow">IoT • REAL-TIME MONITORING</p>
+        <h1>Smart Campus Monitoring Platform</h1>
+        <p>Sensor telemetry, configurable anomaly detection, sensor health, and alert history.</p>
+      </div>
+      <button id="simulateBtn">Simulate Reading</button>
+    </header>
+
+    <section class="cards">
+      <article><span>Readings</span><strong id="readingCount">0</strong></article>
+      <article><span>Alerts</span><strong id="alertCount">0</strong></article>
+      <article><span>Sensor States</span><strong id="stateSummary">0</strong></article>
+      <article><span>Latest Location</span><strong id="latestLocation">--</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <h2>Latest Sensor Data</h2>
+        <div><span id="liveStatus" class="live-status updating">Connecting...</span><span id="lastUpdated">Waiting for data...</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sensor</th><th>Location</th><th>Temp °C</th><th>Humidity %</th><th>Air Quality</th><th>Noise dB</th><th>Status</th><th>Health</th></tr></thead>
+          <tbody id="readingTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><h2>Alert History</h2><span>Latest events</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Sensor</th><th>Location</th><th>Alert</th><th>Severity</th><th>Value</th><th>Time</th></tr></thead>
+          <tbody id="alertTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><h2>Threshold Configuration</h2><span>Safe operating ranges</span></div>
+      <div id="thresholds" class="threshold-grid"></div>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
